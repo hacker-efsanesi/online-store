@@ -111,6 +111,27 @@
     form button:hover {
       background-color: #084cd6;
     }
+
+    #payButton {
+      margin-top: 15px;
+      padding: 10px 20px;
+      font-weight: bold;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #payButton:hover {
+      background-color: #1e7e34;
+    }
+
+    #paymentMessage {
+      margin-top: 15px;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
@@ -138,7 +159,9 @@
     <button type="submit">Siparişi Gönder</button>
   </form>
 
+  <button id="payButton">Ödeme Yap</button>
   <div id="orderMessage" style="margin-top:15px; font-weight:bold;"></div>
+  <div id="paymentMessage"></div>
 
   <script>
     const products = [
@@ -215,6 +238,18 @@
       this.reset();
       cart = [];
       showCart();
+    });
+
+    document.getElementById('payButton').addEventListener('click', () => {
+      if (cart.length === 0) {
+        alert('Ödeme yapmak için önce ürün ekleyin!');
+        return;
+      }
+      document.getElementById('paymentMessage').textContent = 'Ödeme başarıyla tamamlandı! Teşekkürler. 🎉';
+
+      cart = [];
+      showCart();
+      document.getElementById('orderForm').reset();
     });
 
     showProducts();
